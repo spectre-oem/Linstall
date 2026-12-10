@@ -18,8 +18,6 @@ else
 fi
 ```
 
-The quoted `EOF` keeps Bash from interpreting characters in the art. Replace the placeholder package names with the packages you want.
-
 read -r -p "Install the recommended packages? (y/n): " answer
 
 if [[ "$answer" =~ ^[Yy]$ ]]; then
