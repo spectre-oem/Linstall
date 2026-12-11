@@ -7,24 +7,15 @@ cat <<'EOF'
 |______|_|_| |_|___/\__\__,_|_|_|
 EOF
 
-read -r -p "Install the recommended packages? (y/n): " answer
-
-if [[ "$answer" =~ ^[Yy]$ ]]; then
-    sudo apt update
-    sudo apt install -y package1 package2 package3
-    echo "Packages installed."
-else
-    echo "Skipped package installation."
-fi
-```
-
-read -r -p "Install the recommended packages? (y/n): " answer
+read -r -p "Install the recommended packages? (Y/N): " answer
 
 if [[ "$answer" =~ ^[Yy]$ ]]; then
     sudo apt update
     sudo add-apt-repository ppa:lutris-team/lutris
     sudo apt update
+    sudo apt upgrade
     sudo apt install -y pip python3 snapd steam lutris gimp inkscape nodejs npm
+    sudo apt-get cmake
     echo "Packages installed. Enjoy!"
 else
     echo "Skipped package installation."
